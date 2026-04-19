@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Password Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="card glass">
+            <div class="header">
+                <i class="fa-solid fa-shield-halved lock-icon"></i>
+                <h1>Welcome to Password Analyser</h1>
+                <p>Ensure your account is secure</p>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Type your password..." autocomplete="off">
+                <button type="button" id="toggle-password" class="toggle-btn" aria-label="Toggle password visibility">
+                    <i class="fa-regular fa-eye" id="eye-icon"></i>
+                </button>
+            </div>
+
+            <div class="strength-meter">
+                <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <div class="strength-text" id="strength-text"></div>
+
+            <div class="requirements">
+                <p>Password must contain:</p>
+                <ul>
+                    <li id="req-length" class="invalid"><i class="fa-solid fa-xmark"></i> At least 8 characters</li>
+                    <li id="req-uppercase" class="invalid"><i class="fa-solid fa-xmark"></i> Uppercase letter (A-Z)</li>
+                    <li id="req-lowercase" class="invalid"><i class="fa-solid fa-xmark"></i> Lowercase letter (a-z)</li>
+                    <li id="req-number" class="invalid"><i class="fa-solid fa-xmark"></i> Number (0-9)</li>
+                    <li id="req-special" class="invalid"><i class="fa-solid fa-xmark"></i> Special character (!@#$%^&*)</li>
+                </ul>
+            </div>
+
+            <div class="dynamic-suggestions" id="dynamic-suggestions" style="display: none;">
+                <p>Suggestions for a stronger password:</p>
+                <ul id="suggestion-list"></ul>
+            </div>
+
+            <div class="suggestions-container" id="suggestions-container">
+                <div class="suggestion-header">
+                    <p>Need a strong password?</p>
+                    <button class="generate-btn" id="generate-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+                </div>
+                <div class="suggestion-box" id="suggestion-box" style="display: none;">
+                    <span id="generated-password"></span>
+                    <button class="copy-btn" id="copy-btn" title="Copy to clipboard"><i class="fa-regular fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
